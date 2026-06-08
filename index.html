@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<!-- 
+  TEORÍA: DECLARACIÓN DOCTYPE Y ESTRUCTURA BÁSICA
+  - <!DOCTYPE html>: Indica al navegador que el documento es HTML5.
+  - <html lang="en">: El atributo 'lang' es vital para la accesibilidad y el SEO, 
+    indicando el idioma principal del contenido.
+-->
+<html lang="en">
+
+<head>
+  <!-- 
+    TEORÍA: EL ENCABEZADO (<head>)
+    Contiene metadatos que no se muestran al usuario pero son esenciales para el navegador.
+    - charset="UTF-8": Define la codificación de caracteres (permite tildes y ñ).
+    - viewport: Fundamental para el Diseño Responsivo; ajusta el ancho de la página al dispositivo.
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virgen del Valle</title>
+  
+  <!-- 
+    TEORÍA: VÍNCULOS EXTERNOS
+    - CDN (Content Delivery Network): Carga bibliotecas (como FontAwesome) desde servidores externos 
+      para mejorar la velocidad de carga.
+    - Rutas Relativas: './css/style.css' busca el archivo partiendo de la carpeta actual.
+  -->
+  <!-- CDN FONTAWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- ESTILOS CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+  <!-- 
+    TEORÍA: SEMÁNTICA DE CABECERA (<header>)
+    El <header> representa el grupo de ayudas introductorias o navegación.
+    - role="banner": Atributo ARIA que identifica esta sección como el encabezado global del sitio.
+  -->
+  <!-- HEADER -->
+  <!-- MAIN-HEADER -->
+  <header class="main-header" role="banner">
+    <!-- HEADER-1 -->
+    <div class="header-1">
+      <!-- 
+        TEORÍA: NAVEGACIÓN Y ACCESIBILIDAD
+        - role="navigation": Indica a los lectores de pantalla que este bloque es un menú.
+        - aria-label: Proporciona un nombre descriptivo al menú para usuarios con discapacidad visual.
+      -->
+      <div class="h-1-list-ini-container" role="navigation" aria-label="Menú de usuario">
+        <ul class="ini">
+          <li>
+            <a href="" aria-label="Enviar correo"><i class="fas fa-envelope"></i></a> <!-- Icono de correo -->
+          </li>
+          <li>
+            <a href="" aria-label="Iniciar sesión"><i class="fas fa-user"></i></a> <!-- Icono de usuario -->
+          </li>
+          <li>
+            <a href="" aria-label="Carrito de compras"><i class="fab fa-shopify"></i></a> <!-- Icono de carrito -->
+          </li>
+        </ul>
+      </div>
+      <div class="h-1-text-container">
+        <h1>Todo lo que te mueve en un solo lugar</h1> <!-- Título promocional -->
+      </div>
+      <div class="h-1-list-container" aria-label="Redes sociales" role="navigation">
+        <ul class="redes">
+          <li>
+            <a href="" aria-label="Síguenos en X"><i class="fa-brands fa-x-twitter"></i></a>
+          </li>
+          <li>
+            <a href="" aria-label="Síguenos en Instagram"><i class="fab fa-instagram"></i></a>
+          </li>
+          <li>
+            <a href="" aria-label="Contáctanos por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HEADER-2 -->
+    <div class="header-2">
+      <div class="h-2-logo-container">
+        <i class="fas fa-car-side" aria-hidden="true"></i> <!-- aria-hidden="true": oculta el icono decorativo al lector de pantalla -->
+        <div class="h-2-text-logo-container">
+          <h1>VIRGEN DEL VALLE</h1>
+          <h2>AUTOMOTORES</h2>
+        </div>
+      </div>
+      
+      <!-- 
+        TEORÍA: EL TRUCO DEL CHECKBOX PARA MENÚS MÓVILES
+        Se usa un <input type="checkbox"> oculto junto con un <label>. 
+        Cuando el checkbox está marcado (:checked en CSS), se muestra el menú.
+      -->
+      <input type="checkbox" name="" id="toggle-menu" class="mobile-toggle" aria-label="Abrir menú de navegación" />
+
+      <div class="h-2-hamb-container">
+        <label for="toggle-menu"><i class="fas fa-bars"></i></label> <!-- Gatillo del menú hamburguesa -->
+      </div>
+      <nav class="h-2-nav-container" aria-label="Menú principal" role="navigation">
+        <ul class="nav-list">
+          <li><a href="#galeria">Galería</a></li> <!-- Enlace interno (Ancla) -->
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 
+    TEORÍA: CONTENIDO PRINCIPAL (<main>)
+    La etiqueta <main> debe aparecer una sola vez por página. 
+    Contiene el contenido central y único del documento, excluyendo barras laterales o pies de página.
+  -->
+  <!-- MAIN -->
+  <main class="main" role="main">
+    <!-- 
+      TEORÍA: SECCIONES Y REGIONES (<section>)
+      - <section>: Define una sección genérica de contenido relacionado.
+      - role="region": Indica que es una parte importante de la página que puede ser marcada en el índice del navegador.
+    -->
+    <!-- HERO -->
+    <section class="hero" aria-label="Destacados">
+      <div id="miCarrusel" class="carrusel" role="region" aria-roledescription="carousel"
+        aria-label="Vehículos destacados">
+        <div class="carrusel-interno">
+          <!-- 
+            TEORÍA: ESTADOS DINÁMICOS
+            La clase 'activo' se usa para controlar la visibilidad mediante CSS y JS.
+          -->
+          <div class="carrusel-item activo" role="group" aria-roledescription="slide" aria-label="1 de 3">
+            <img
+              src="https://resizer.iproimg.com/unsafe/1280x/filters:format(webp)/https://assets.iprofesional.com/assets/jpg/2018/07/461321.jpg"
+              alt="Primer auto en venta" class="imagen-carrusel" /> <!-- Atributo alt: esencial para accesibilidad y SEO -->
+          </div>
+          <div class="carrusel-item" role="group" aria-roledescription="slide" aria-label="2 de 3">
+            <img
+              src="https://resizer.iproimg.com/unsafe/1280x/filters:format(webp)/https://assets.iprofesional.com/assets/jpg/2021/07/519548.jpg"
+              alt="Segundo auto en venta" class="imagen-carrusel" />
+          </div>
+          <div class="carrusel-item" role="group" aria-roledescription="slide" aria-label="3 de 3">
+            <img src="https://arc-anglerfish-arc2-prod-infobae.s3.amazonaws.com/public/4ZIVFSJV4JAULCJA4PAVV23PLM.jpg"
+              alt="Tercer auto en venta" class="imagen-carrusel" />
+          </div>
+        </div>
+        <div class="carrusel-overlay" role="complementary" aria-label="Información destacada">
+          <div class="overlay-content">
+            <h2>Encuentra el Vehículo Perfecto para Ti</h2>
+            <p>
+              Financiación flexible y las mejores marcas te esperan en Virgen
+              del Valle Automotores.
+            </p>
+            <div class="overlay-buttons">
+              <a href="#" class="btn-overlay">Ver Catálogo</a>
+              <a href="#" class="btn-overlay btn-secondary-overlay">Pedir Cotización</a>
+            </div>
+          </div>
+        </div>
+        <!-- Botones de control con data-attributes para ser identificados fácilmente en JS -->
+        <button class="carrusel-control carrusel-prev" type="button" data-direccion="prev" aria-label="Imagen anterior">
+          <span aria-hidden="true">❮</span>
+          <span class="oculto-visual">Anterior</span> <!-- Texto solo para lectores de pantalla -->
+        </button>
+        <button class="carrusel-control carrusel-next" type="button" data-direccion="next"
+          aria-label="Siguiente imagen">
+          <span aria-hidden="true">❯</span>
+          <span class="oculto-visual">Siguiente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 
+      TEORÍA: LISTADOS SEMÁNTICOS (<article>)
+      - <article>: Se usa para contenido independiente y autónomo (como una ficha de producto).
+      - role="list" y role="listitem": Refuerzan que el grupo de artículos es una lista.
+    -->
+    <!-- TIENDA -->
+    <section class="tienda" id="galeria" aria-labelledby="titulo-galeria">
+      <div class="tienda-container">
+        <h1>Modelos Destacados del Mes</h1>
+      </div>
+      <div class="auto-grid" role="list">
+        <article class="auto-card" role="listitem">
+          <div class="auto-tumb">
+            <img
+              src="https://acroadtrip.blob.core.windows.net/catalogo-imagenes/s/RT_V_0db8955ac91b489a817b0cd1754b978e.webp"
+              alt="Citroen C3" />
+          </div>
+          <div class="auto-details">
+            <h4><a href="">Citroen C3</a></h4>
+            <p>
+              Posee una calibración especifica de la suspensión, la dirección
+              y los frenos. Con 180 mm de despeje del suelo, el C3 es el más
+              alto entre sus competidores.
+            </p>
+            <div class="auto-bottom-details">
+              <div class="auto-price" aria-label="Precio: 28 millones 250 mil pesos">$28.250.000</div>
+              <div class="auto-links">
+                <a href="" aria-label="Agregar a favoritos"><i class="fa fa-heart"></i></a>
+                <a href="" aria-label="Agregar al carrito"><i class="fa fa-shopping-cart"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="auto-card" role="listitem">
+          <div class="auto-tumb">
+            <img
+              src="https://acroadtrip.blob.core.windows.net/catalogo-imagenes/s/RT_V_01bd8671c7164440833188cef3feb27c.webp"
+              alt="Chevrolet Onyx" />
+          </div>
+          <div class="auto-details">
+            <h4><a href="">Chevrolet Onyx</a></h4>
+            <p>
+              La versión más completa de la línea: diseño imponente, acabados
+              exclusivos y tecnologías que marcan la diferencia. Posee un alto
+              control aerodinámico.
+            </p>
+            <div class="auto-bottom-details">
+              <div class="auto-price" aria-label="Precio: 33 millones 525 mil pesos">$33.525.000</div>
+              <div class="auto-links">
+                <a href="" aria-label="Agregar a favoritos"><i class="fa fa-heart"></i></a>
+                <a href="" aria-label="Agregar al carrito"><i class="fa fa-shopping-cart"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="auto-card" role="listitem">
+          <div class="auto-tumb">
+            <img
+              src="https://acroadtrip.blob.core.windows.net/catalogo-imagenes/s/RT_V_8a6721feb2124b2e8ce38ee407cb8403.webp"
+              alt="Peugeot 208" />
+          </div>
+          <div class="auto-details">
+            <h4><a href="">Peugeot 208</a></h4>
+            <p>
+              Fue desarrollado con materiales especiales los cuales reducen
+              las fricciones internas. Eroga una potencia de 82 cv y 118 Nm de
+              torque
+            </p>
+            <div class="auto-bottom-details">
+              <div class="auto-price" aria-label="Precio: 34 millones de pesos">$34.000.000</div>
+              <div class="auto-links">
+                <a href="" aria-label="Agregar a favoritos"><i class="fa fa-heart"></i></a>
+                <a href="" aria-label="Agregar al carrito"><i class="fa fa-shopping-cart"></i></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 
+      TEORÍA: FORMULARIOS Y VALIDACIÓN
+      - <form>: Agrupa los campos de entrada de datos.
+      - <label for="ID">: Vincula el texto con el input. Si haces clic en el label, el input se activa.
+      - required: Atributo de validación nativa de HTML5 que impide enviar el form si el campo está vacío.
+      - type="email": Valida automáticamente que el texto ingresado tenga formato de correo.
+    -->
+    <div class="about-form">
+      <section class="form-content" aria-labelledby="titulo-contacto">
+        <h3>Contáctanos</h3>
+        <form id="formulario" aria-label="Formulario de contacto">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Enviar Mensaje</button>
+        </form>
+      </section>
+      <section class="about-content" id="nosotros" aria-labelledby="titulo-empresa">
+        <h3>Nuestra empresa</h3>
+        <p>Una empresa Familiar en constante evolución y siempre pensando en el cliente.</p>
+        <p>Hace 40 años, nos encontramos al servicio del usuario automotor brindándole una amplia gama de servicios
+          acorde a sus necesidades. El estar siempre en la zona y con un apellido reconocido genera confianza de manera
+          que el producto que más hacemos valer es la tranquilidad que vendemos al cliente. Todo este crecimiento fue
+          gracias a nuestro personal capacitado encargado de diferentes áreas sin descuidar nuestra atención
+          personalizada.</p>
+      </section>
+    </div>
+
+
+    <!-- 
+      TEORÍA: EL PIE DE PÁGINA (<footer>)
+      El <footer> contiene información de contacto, copyright y enlaces legales.
+      - iframe: Se utiliza para embeber contenido de otro sitio (en este caso, un mapa de Google).
+    -->
+    <footer id="contacto" role="contentinfo">
+      <div class="footer-lists-container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Ubicación</h3>
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1714.432362448642!2d-64.25154339766377!3d-27.799361836728792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943b520772204209%3A0xbc2f1f1d98a3abda!2sAzcu%C3%A9naga%2C%20G4200%20Santiago%20del%20Estero!5e0!3m2!1ses-419!2sar!4v1759926301050!5m2!1ses-419!2sar"
+                width="400" height="250" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+
+          </div>
+          <div class="footer-column">
+            <nav aria-label="Marcas de vehículos">
+              <ul>
+                <h3>Marcas</h3>
+                <li><a href="">Volkswagen</a></li>
+                <li><a href="">Renault</a></li>
+                <li><a href="">Chevrolet</a></li>
+                <li><a href="">Citroen</a></li>
+              </ul>
+            </nav>
+
+          </div>
+          <div class="footer-column">
+            <nav aria-label="Navegación de empresa">
+              <ul>
+                <h3>Empresa</h3>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#galeria">Tienda</a></li>
+                <li><a href="#formulario">Contacto</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <ul>
+              <h3>Contacto</h3>
+              <li><i class="fas fa-location-dot icon-foot" aria-hidden="true"></i><a href="">Miguel de Azcuenaga 781</a>
+              </li>
+              <li><i class="fas fas fa-envelope-open icon-foot" aria-hidden="true"></i><a
+                  href="">V_delvalle@automail.com</a></li>
+              <li><i class="fas fas fa-phone icon-foot" aria-hidden="true"></i><a href="">+54 9875 56-9856</a></li>
+              <li><i class="fas fas fa-clock icon-foot" aria-hidden="true"></i><a href="">Lun-Vie 09-16:30 / Sab
+                  09-13</a></li>
+              <nav></nav>
+              <ul class="ul-footer-icons" aria-label="Redes sociales en el pie de página">
+                <li><a href="" aria-label="X-Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+                <li><a href="" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+                <li><a href="" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+              </ul>
+            </ul>
+          </div>
+        </div>
+
+
+      </div>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ingeniería del software.</p>
+    </div>
+  </main>
+
+  <!-- 
+    TEORÍA: CARGA DE SCRIPTS
+    El <script> se coloca al final del <body> para asegurar que el HTML se renderice primero,
+    evitando que la página se "congele" mientras se descarga el JS.
+  -->
+  <!-- JS - CARROUSEL -->
+  <script src="./js/scripts.js"></script>
+</body>
+
+</html>

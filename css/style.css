@@ -1,0 +1,1036 @@
+ @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@100..900&family=Work+Sans:wght@100..900&display=swap");
+
+    /* 
+       TEORÍA: VARIABLES CSS (CUSTOM PROPERTIES)
+       Se definen en :root para que estén disponibles en todo el documento. 
+       Permiten cambiar un color en un solo lugar y que se actualice en toda la web.
+    */
+    :root {
+      --celeste-d: #0081ba; /* Color celeste oscuro */
+      --celeste-f: #49596b; /* Color celeste fondo/oscuro */
+      --blanco-f: #fdfcf4; /* Color blanco hueso/fondo */
+      --gris: #ebebeb; /* Gris claro para fondos */
+      --negro: #232323; /* Negro suave para textos */
+      --sombra: #00000026; /* Color de sombra con transparencia */
+      --orange: #e36d3d; /* Color naranja accent */
+      --rojo-ladrillo: #c85140; /* Rojo ladrillo */
+      --verde-man: #a7c4b2; /* Verde manzana suave */
+    }
+
+    /* 
+       TEORÍA: RESET GLOBAL Y MODELO DE CAJA
+       El selector '*' aplica a todos los elementos. 
+       - margin/padding 0: Elimina los márgenes por defecto del navegador.
+       - box-sizing: border-box: Fundamental. Hace que el padding y el borde 
+         se incluyan dentro del ancho total del elemento, evitando que el elemento "crezca".
+    */
+    * {
+      margin: 0; /* Elimina margen externo */
+      padding: 0; /* Elimina margen interno */
+      text-decoration: none; /* Quita el subrayado de los enlaces */
+      box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+      list-style: none; /* Quita los puntos/números de las listas */
+    }
+
+    /* 
+       TEORÍA: COMPORTAMIENTO DEL DOCUMENTO
+       - scroll-behavior: smooth: Hace que al hacer clic en un enlace interno (#), el salto sea fluido.
+       - scroll-padding-top: Evita que el header fixed tape el título de la sección al saltar.
+    */
+    html {
+      scroll-behavior: smooth; /* Desplazamiento suave */
+      scroll-padding-top: 100px; /* Espacio superior al hacer scroll a un ID */
+    }
+
+    body {
+      width: 100%; /* Ancho total de la pantalla */
+      font-family: "Montserrat", sans-serif; /* Fuente principal */
+      font-size: 16px; /* Tamaño de fuente base */
+      line-height: 1.6; /* Espaciado entre líneas de texto */
+      color: var(--negro); /* Color de texto global */
+    }
+
+    /* 
+       TEORÍA: POSICIONAMIENTO FIJO (FIXED)
+       - position: fixed: El elemento se queda pegado en la pantalla aunque el usuario haga scroll.
+       - z-index: Controla la "profundidad". Un z-index alto asegura que el header esté por encima de todo.
+    */
+    .main-header {
+      width: 100vw; /* Ancho de la ventana visual */
+      display: flex; /* Activa Flexbox */
+      flex-direction: column; /* Alinea hijos en columna */
+      align-items: center; /* Centra hijos horizontalmente */
+      position: fixed; /* Lo mantiene fijo arriba */
+      z-index: 30; /* Lo pone encima de otros elementos */
+      background-color: var(--blanco-f); /* Color de fondo */
+      box-shadow: 0px 14px 32px 0px var(--sombra); /* Sombra inferior */
+    }
+
+    /* 
+       TEORÍA: FLEXBOX - ALINEACIÓN
+       - justify-content: space-around: Distribuye los elementos dejando espacio igual alrededor de ellos.
+       - align-items: center: Centra los elementos en el eje vertical (cruzado).
+    */
+    .header-1 {
+      width: 100vw; /* Ancho total */
+      background-color: var(--celeste-f); /* Color fondo oscuro */
+      display: flex; /* Activa Flexbox */
+      align-items: center; /* Centra verticalmente */
+      justify-content: space-around; /* Espacia elementos equitativamente */
+      padding: 10px 260px; /* Relleno: 10px vertical, 260px horizontal */
+    }
+
+    .h-1-list-ini-container,
+    .h-1-list-container {
+      display: flex; /* Activa Flexbox */
+      align-items: center; /* Centra verticalmente */
+    }
+
+    .h-1-list-ini-container .ini,
+    .h-1-list-container .redes {
+      display: flex; /* Activa Flexbox */
+      justify-content: center; /* Centra horizontalmente */
+      align-items: center; /* Centra verticalmente */
+      gap: 25px; /* Espacio entre iconos */
+      margin: 0; /* Sin margen */
+      padding: 0; /* Sin relleno */
+    }
+
+    .redes a,
+    .ini a {
+      color: var(--blanco-f); /* Color blanco */
+      font-size: 18px; /* Tamaño del icono */
+    }
+
+    /* 
+       TEORÍA: PSEUDOCLASES Y TRANSICIONES
+       - :hover: Define el estilo cuando el mouse pasa por encima.
+       - transition: Suaviza el cambio de color o tamaño en lugar de ser instantáneo.
+    */
+    .redes a:hover,
+    .ini a:hover {
+      color: var(--orange); /* Cambia a naranja al pasar el mouse */
+      font-size: 18px; /* Mantiene tamaño */
+      transition: 0.5s all linear; /* Transición suave de medio segundo */
+    }
+
+    .h-1-text-container {
+      flex-grow: 1; /* Expande para ocupar el espacio central */
+      text-align: center; /* Centra el texto */
+    }
+
+    .h-1-text-container h1 {
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      font-weight: 500; /* Grosor medio */
+      font-size: 20px; /* Tamaño de letra */
+      color: var(--blanco-f); /* Color blanco */
+    }
+
+    .header-2 {
+      width: 100vw; /* Ancho total */
+      display: flex; /* Activa Flexbox */
+      justify-content: space-between; /* Separa logo y menú a los extremos */
+      align-items: center; /* Centra verticalmente */
+      padding: 10px 180px 5px 160px; /* Relleno asimétrico */
+    }
+
+    .h-2-logo-container {
+      display: flex; /* Activa Flexbox */
+      align-items: center; /* Centra verticalmente */
+      justify-content: center; /* Centra horizontalmente */
+      gap: 10px; /* Espacio entre icono y texto */
+    }
+
+    .h-2-logo-container i {
+      font-size: 44px; /* Tamaño del icono del auto */
+      color: var(--celeste-f); /* Color celeste oscuro */
+    }
+
+    .h-2-text-logo-container {
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      color: var(--celeste-f); /* Color celeste oscuro */
+    }
+
+    .h-2-text-logo-container h1 {
+      font-weight: 700; /* Negrita fuerte */
+      font-size: 25px; /* Tamaño de letra */
+      line-height: 20px; /* Espacio entre líneas reducido */
+    }
+
+    .h-2-text-logo-container h2 {
+      font-weight: 500; /* Grosor medio */
+      font-size: 20px; /* Tamaño de letra */
+    }
+
+    .h-2-nav-container .nav-list {
+      display: flex; /* Activa Flexbox */
+      justify-content: center; /* Centra horizontalmente */
+      align-items: center; /* Centra verticalmente */
+      gap: 25px; /* Espacio entre enlaces */
+    }
+
+    .h-2-nav-container .nav-list a {
+      color: var(--celeste-f); /* Color celeste oscuro */
+      font-weight: 700; /* Negrita */
+      font-size: 18px; /* Tamaño de letra */
+      text-decoration: none; /* Sin subrayado */
+    }
+
+    .h-2-nav-container .nav-list a:hover {
+      color: var(--orange); /* Cambia a naranja al pasar el mouse */
+      transition: 0.5s all linear; /* Transición suave */
+    }
+
+    .h-2-hamb-container {
+      display: none; /* Oculto en Desktop */
+    }
+
+    .header-2 .mobile-toggle {
+      display: none; /* Oculto en Desktop */
+    }
+
+    .main {
+      padding-top: 115px; /* Espacio para que el header fixed no tape el contenido */
+      background-color: var(--blanco-f); /* Color fondo */
+    }
+
+    /* 
+       TEORÍA: POSICIONAMIENTO RELATIVO Y ABSOLUTO
+       - position: relative: El elemento sirve como punto de referencia para sus hijos absolutos.
+       - position: absolute: El elemento se mueve libremente respecto al primer ancestro relativo.
+       - overflow: hidden: Corta cualquier contenido que se salga de los límites del contenedor.
+    */
+    .carrusel {
+      position: relative; /* Referencia para elementos absolutos internos */
+      max-width: 100%; /* No excede el ancho de la pantalla */
+      overflow: hidden; /* Oculta las imágenes que están fuera de vista */
+      height: 650px; /* Altura fija del carrusel */
+    }
+
+    .carrusel-interno {
+      position: relative; /* Referencia interna */
+      width: 100%; /* Ancho total */
+      height: 100%; /* Altura total */
+    }
+
+    .carrusel-item {
+      position: absolute; /* Superpone las imágenes una sobre otra */
+      top: 0; /* Pegado arriba */
+      left: 0; /* Pegado izquierda */
+      width: 100%; /* Ocupa todo el ancho */
+      height: 100%; /* Ocupa toda la altura */
+      opacity: 0; /* Invisible por defecto */
+      transition: opacity 0.6s ease-in-out; /* Efecto de fade (desvanecimiento) */
+      z-index: 1; /* Nivel de profundidad base */
+    }
+
+    .carrusel-item.activo {
+      opacity: 1; /* Se vuelve visible cuando tiene la clase .activo */
+      z-index: 2; /* Se pone por encima de las otras imágenes */
+    }
+
+    .imagen-carrusel {
+      display: block; /* Elemento de bloque */
+      width: 100%; /* Ancho total */
+      height: 100%; /* Altura total */
+      object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformarla */
+    }
+
+    .carrusel-control {
+      position: absolute; /* Posicionado sobre el carrusel */
+      top: 0; /* Desde arriba */
+      bottom: 0; /* Hasta abajo */
+      z-index: 3; /* Por encima de las imágenes y el overlay */
+      display: flex; /* Flexbox para centrar el icono */
+      align-items: center; /* Centro vertical */
+      justify-content: center; /* Centro horizontal */
+      width: 15%; /* Ancho del área clickeable */
+      color: var(--blanco-f); /* Color blanco */
+      opacity: 0.5; /* Semitransparente */
+      background: none; /* Sin color de fondo */
+      border: none; /* Sin borde */
+      cursor: pointer; /* Cursor de mano al pasar el mouse */
+      transition: opacity 0.15s ease; /* Cambio rápido de opacidad */
+    }
+
+    .carrusel-control:hover {
+      opacity: 0.9; /* Se vuelve más visible al pasar el mouse */
+    }
+
+    .carrusel-prev {
+      left: 0; /* Botón anterior a la izquierda */
+    }
+
+    .carrusel-next {
+      right: 0; /* Botón siguiente a la derecha */
+    }
+
+    /* 
+       TEORÍA: OCULTAMIENTO VISUAL (ACCESIBILIDAD)
+       Técnica para ocultar texto a la vista pero mantenerlo disponible para lectores de pantalla.
+    */
+    .oculto-visual {
+      position: absolute !important; /* Fuera del flujo normal */
+      width: 1px !important; /* Tamaño mínimo */
+      height: 1px !important; /* Tamaño mínimo */
+      padding: 0 !important; /* Sin relleno */
+      margin: -1px !important; /* Margen negativo para sacarlo de vista */
+      overflow: hidden !important; /* Oculta el contenido */
+      clip: rect(0, 0, 0, 0) !important; /* Recorte total del elemento */
+      white-space: nowrap !important; /* Evita saltos de línea */
+      border: 0 !important; /* Sin borde */
+    }
+
+    .carrusel-control span[aria-hidden="true"] {
+      font-size: 48px; /* Tamaño del icono de flecha */
+      line-height: 1; /* Altura de línea mínima */
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); /* Sombra para legibilidad sobre imágenes claras */
+    }
+
+    .tienda-container {
+      text-align: center; /* Texto centrado */
+      padding-top: 50px; /* Espacio superior */
+    }
+
+    .tienda-container h1 {
+      color: var(--celeste-f); /* Color celeste oscuro */
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      text-transform: capitalize; /* Primera letra en mayúscula */
+      font-size: 34px; /* Tamaño de letra */
+      margin-bottom: 40px; /* Espacio inferior */
+      border-bottom: 3px solid var(--orange); /* Línea naranja debajo */
+      padding-bottom: 8px; /* Espacio entre texto y línea */
+      display: inline-block; /* Para que la línea solo mida lo que mide el texto */
+    }
+
+    .carrusel-overlay {
+      position: absolute; /* Sobre el carrusel */
+      top: 0; /* Desde arriba */
+      left: 0; /* Desde la izquierda */
+      width: 100%; /* Ancho total */
+      height: 100%; /* Altura total */
+      background-color: #00000099; /* Fondo negro con transparencia (60%) */
+      display: flex; /* Flexbox para centrar contenido */
+      justify-content: center; /* Centro horizontal */
+      align-items: center; /* Centro vertical */
+      text-align: center; /* Texto centrado */
+      color: var(--blanco-f); /* Texto blanco */
+      z-index: 2; /* Encima de las imágenes, debajo de los controles */
+    }
+
+    .overlay-content {
+      max-width: 800px; /* Ancho máximo del texto */
+      padding: 20px; /* Relleno interno */
+    }
+
+    .overlay-content h2 {
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      font-size: 50px; /* Tamaño grande */
+      margin-bottom: 20px; /* Espacio inferior */
+      color: var(--blanco-f); /* Color blanco */
+      line-height: 1.2; /* Espacio entre líneas ajustado */
+    }
+
+    .overlay-content p {
+      font-family: "Montserrat", sans-serif; /* Fuente limpia */
+      font-size: 24px; /* Tamaño mediano */
+      margin-bottom: 30px; /* Espacio inferior */
+      color: var(--blanco-f); /* Color blanco */
+    }
+
+    .overlay-buttons {
+      display: flex; /* Activa Flexbox */
+      justify-content: center; /* Centra botones horizontalmente */
+      gap: 20px; /* Espacio entre botones */
+      margin-top: 30px; /* Espacio superior */
+    }
+
+    .btn-overlay {
+      display: inline-block; /* Permite aplicar padding y márgenes */
+      padding: 15px 35px; /* Relleno interno */
+      background-color: var(--orange); /* Color naranja */
+      color: var(--blanco-f); /* Texto blanco */
+      text-decoration: none; /* Sin subrayado */
+      border-radius: 5px; /* Bordes redondeados */
+      font-weight: 600; /* Negrita */
+      font-size: 1.1rem; /* Tamaño ligeramente mayor */
+      transition: background-color 0.8s ease, transform 0.8s ease; /* Transición suave */
+    }
+
+    .btn-overlay:hover {
+      background-color: var(--celeste-f); /* Cambia a celeste al pasar el mouse */
+      color: var(--blanco-f); /* Mantiene texto blanco */
+      border: none; /* Sin borde */
+    }
+
+    .btn-secondary-overlay {
+      background-color: transparent; /* Sin fondo */
+      border: 2px solid var(--blanco-f); /* Borde blanco */
+      color: var(--blanco-f); /* Texto blanco */
+    }
+
+    .btn-secondary-overlay:hover {
+      background-color: var(--blanco-f); /* Fondo blanco al pasar el mouse */
+      color: var(--celeste-f); /* Texto celeste */
+      border-color: var(--blanco-f); /* Mantiene borde blanco */
+    }
+
+
+
+    /* 
+       TEORÍA: GRID CON FLEXBOX
+       - flex-wrap: wrap: Permite que los elementos bajen a la siguiente línea si no caben.
+       - justify-content: center: Centra el grupo de tarjetas horizontalmente.
+    */
+    .auto-grid {
+      display: flex; /* Activa Flexbox */
+      justify-content: center; /* Centra las tarjetas horizontalmente */
+      flex-wrap: wrap; /* Permite múltiples filas */
+      gap: 30px; /* Espacio entre tarjetas */
+      margin: 20px auto 50px auto; /* Centra el contenedor y da espacio vertical */
+      max-width: 1400px; /* Ancho máximo del grid */
+      padding: 0 20px; /* Relleno lateral para evitar que toque los bordes */
+    }
+
+    .auto-card {
+      width: 380px; /* Ancho fijo de la tarjeta */
+      position: relative; /* Referencia para elementos internos */
+      box-shadow: 0px 14px 32px 0px var(--sombra); /* Sombra para dar profundidad */
+      margin: 0; /* Sin margen externo */
+      background: var(--blanco-f); /* Color fondo blanco hueso */
+    }
+
+    .auto-tumb {
+      display: flex; /* Activa Flexbox */
+      align-items: center; /* Centra la imagen verticalmente */
+      justify-content: center; /* Centra la imagen horizontalmente */
+      height: 300px; /* Altura fija del área de imagen */
+      padding: 50px; /* Espacio alrededor de la imagen */
+      background: var(--gris); /* Fondo gris claro */
+    }
+
+    .auto-tumb img {
+      max-width: 100%; /* No excede el ancho del contenedor */
+      max-height: 100%; /* No excede la altura del contenedor */
+    }
+
+    .auto-details {
+      padding: 30px; /* Relleno interno del texto */
+    }
+
+    .auto-category {
+      display: block; /* Elemento de bloque */
+      font-size: 12px; /* Tamaño pequeño */
+      font-weight: 700; /* Negrita */
+      text-transform: uppercase; /* Todo en mayúsculas */
+      color: #ccc; /* Gris muy claro */
+      margin-bottom: 18px; /* Espacio inferior */
+    }
+
+    .auto-details h4 a {
+      font-weight: 500; /* Grosor medio */
+      display: block; /* Ocupa toda la línea */
+      margin-bottom: 18px; /* Espacio inferior */
+      text-transform: uppercase; /* Todo en mayúsculas */
+      color: #363636; /* Gris oscuro */
+      text-decoration: none; /* Sin subrayado */
+      transition: 0.3s; /* Cambio suave de color */
+    }
+
+    .auto-details h4 a:hover {
+      color: #fbb72c; /* Color dorado al pasar el mouse */
+    }
+
+    .auto-details p {
+      font-size: 15px; /* Tamaño de lectura */
+      line-height: 22px; /* Espacio entre líneas */
+      margin-bottom: 18px; /* Espacio inferior */
+      color: #999; /* Gris medio */
+    }
+
+    .auto-bottom-details {
+      overflow: hidden; /* Limpia los floats internos */
+      border-top: 1px solid #eee; /* Línea separadora superior */
+      padding-top: 20px; /* Espacio superior */
+    }
+
+    .auto-bottom-details div {
+      float: left; /* Alinea los divs a la izquierda */
+      width: 50%; /* Cada uno ocupa la mitad */
+    }
+
+    .auto-price {
+      font-size: 18px; /* Tamaño del precio */
+      color: var(--orange); /* Color naranja */
+      font-weight: 600; /* Negrita */
+    }
+
+    .auto-price small {
+      font-size: 80%; /* Más pequeño que el precio */
+      font-weight: 400; /* Grosor normal */
+      text-decoration: line-through; /* Tachado (para ofertas) */
+      display: inline-block; /* Permite márgenes */
+      margin-right: 5px; /* Espacio a la derecha */
+    }
+
+    .auto-links {
+      text-align: right; /* Alinea iconos a la derecha */
+    }
+
+    .auto-links a {
+      display: inline-block; /* Permite dimensiones y márgenes */
+      margin-left: 5px; /* Espacio entre iconos */
+      color: #e1e1e1; /* Gris muy claro */
+      transition: 0.3s; /* Cambio suave */
+      font-size: 17px; /* Tamaño del icono */
+    }
+
+    .auto-links a:hover {
+      color: var(--orange); /* Cambia a naranja al pasar el mouse */
+    }
+
+
+    /* 
+       TEORÍA: DISEÑO DE FORMULARIOS Y CONTENEDORES
+       - align-items: stretch: Hace que los hijos tengan la misma altura independientemente de su contenido.
+       - gap: define el espacio entre los elementos flex.
+    */
+    .about-form {
+      width: 90%; /* Ancho del contenedor */
+      max-width: 1200px; /* Ancho máximo */
+      height: auto; /* Altura automática según contenido */
+      margin: 60px auto 80px auto; /* Centrado horizontal y espacio vertical */
+      display: flex; /* Activa Flexbox */
+      flex-direction: row; /* Alinea hijos en fila */
+      justify-content: center; /* Centra horizontalmente */
+      align-items: stretch; /* Estira hijos para que tengan misma altura */
+      gap: 0; /* Sin espacio entre bloques */
+      background-color: var(--gris); /* Color fondo */
+      padding: 0; /* Sin relleno */
+      border-radius: 12px; /* Bordes redondeados */
+      box-shadow: 0px 14px 32px 0px var(--sombra); /* Sombra para profundidad */
+      overflow: hidden; /* Corta el contenido que salga de los bordes redondeados */
+    }
+
+    .about-content {
+      width: 50%; /* Ocupa la mitad del ancho */
+      padding: 40px; /* Relleno interno */
+      background-color: var(--celeste-f); /* Color celeste fondo */
+      color: var(--blanco-f); /* Texto blanco */
+      display: flex; /* Activa Flexbox */
+      flex-direction: column; /* Alinea contenido en columna */
+      justify-content: center; /* Centra verticalmente el texto */
+    }
+
+    .about-content h3 {
+      margin-bottom: 25px; /* Espacio inferior */
+      color: var(--orange); /* Color naranja */
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      font-size: 32px; /* Tamaño de letra */
+      text-align: left; /* Alineado a la izquierda */
+      border-bottom: 3px solid var(--orange); /* Línea naranja debajo */
+      padding-bottom: 10px; /* Espacio entre texto y línea */
+      display: inline-block; /* Línea solo mide lo que el texto */
+      text-transform: capitalize; /* Primera letra mayúscula */
+    }
+
+    .about-content p {
+      margin-bottom: 20px; /* Espacio entre párrafos */
+      line-height: 1.8; /* Espaciado amplio entre líneas */
+      font-size: 16px; /* Tamaño de letra */
+      color: #e0e0e0; /* Blanco grisáceo */
+    }
+
+    .form-content {
+      width: 50%; /* Ocupa la otra mitad del ancho */
+      padding: 40px; /* Relleno interno */
+      background: var(--blanco-f); /* Fondo blanco hueso */
+      box-shadow: none; /* Sin sombra propia */
+    }
+
+    .form-content h3 {
+      margin-bottom: 20px; /* Espacio inferior */
+      color: var(--celeste-f); /* Color celeste oscuro */
+      font-size: 32px; /* Tamaño de letra */
+      text-align: center; /* Texto centrado */
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+    }
+
+    .form-group {
+      margin-bottom: 20px; /* Espacio entre campos del formulario */
+    }
+
+    .form-group label {
+      display: block; /* El label ocupa toda la línea */
+      margin-bottom: 5px; /* Espacio entre label e input */
+      color: var(--negro); /* Color negro */
+      font-weight: 600; /* Negrita */
+      font-size: 15px; /* Tamaño de letra */
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%; /* Ocupa todo el ancho del contenedor */
+      padding: 12px; /* Relleno interno */
+      border: 1px solid #ccc; /* Borde gris claro */
+      border-radius: 8px; /* Bordes redondeados */
+      font-size: 15px; /* Tamaño de letra */
+      font-family: "Montserrat", sans-serif; /* Fuente limpia */
+      transition: border-color 0.3s, box-shadow 0.3s; /* Cambio suave al enfocar */
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none; /* Quita el borde azul por defecto del navegador */
+      border-color: var(--orange); /* Borde naranja al escribir */
+      box-shadow: 0 0 0 3px rgba(227, 109, 61, 0.2); /* Resplandor naranja suave */
+    }
+
+    .form-group textarea {
+      resize: vertical; /* Permite al usuario agrandar solo hacia abajo */
+      min-height: 150px; /* Altura mínima del área de mensaje */
+    }
+
+    .btn-submit {
+      width: 50%; /* Ancho del botón */
+      padding: 15px; /* Relleno interno */
+      background: var(--orange); /* Color naranja */
+      color: var(--gris); /* Texto gris claro */
+      border: none; /* Sin borde */
+      border-radius: 5px; /* Bordes redondeados */
+      font-size: 18px; /* Tamaño de letra */
+      font-weight: 600; /* Negrita */
+      cursor: pointer; /* Cursor de mano */
+      transition: background 0.5s, transform 0.5s; /* Cambio suave de color y tamaño */
+    }
+
+    .btn-submit:hover {
+      background: var(--celeste-f); /* Cambia a celeste al pasar el mouse */
+    }
+
+    .btn-submit:active {
+      transform: translateY(1); /* Efecto de hundimiento al hacer clic */
+    }
+
+
+
+    /* FOOTER */
+    footer {
+      background-color: var(--celeste-f); /* Color celeste fondo */
+      color: var(--blanco-f); /* Texto blanco */
+      padding: 40px 20px; /* Relleno interno */
+      margin-top: 30px; /* Espacio superior */
+    }
+
+    .footer-content {
+      max-width: 1200px; /* Ancho máximo */
+      margin: 0 auto; /* Centra el contenedor del footer */
+      display: flex; /* Activa Flexbox */
+      justify-content: space-around; /* Espacia columnas equitativamente */
+      gap: 30px; /* Espacio entre columnas */
+      flex-wrap: wrap; /* Permite que bajen en móviles */
+    }
+
+    .footer-column {
+      min-width: 100px; /* Ancho mínimo para evitar que se colapsen */
+    }
+
+    .footer-column h3 {
+      font-family: "Playfair Display", serif; /* Fuente elegante */
+      margin-bottom: 15px; /* Espacio inferior */
+      font-size: 26px; /* Tamaño de letra */
+      letter-spacing: 1px; /* Espaciado entre letras */
+      color: var(--orange); /* Color naranja */
+      border-bottom: 3px solid var(--orange); /* Línea naranja debajo */
+      padding-bottom: 5px; /* Espacio entre texto y línea */
+    }
+
+    .footer-column ul {
+      list-style: none; /* Quita los puntos de la lista */
+    }
+
+    .footer-column ul li {
+      margin-bottom: 15px; /* Espacio entre enlaces */
+    }
+
+    .footer-column ul li a {
+      color: var(--blanco-f); /* Texto blanco */
+      text-decoration: none; /* Sin subrayado */
+      transition: color 0.3s; /* Cambio suave de color */
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--orange); /* Cambia a naranja al pasar el mouse */
+    }
+
+    .icon-foot {
+      margin-right: 10px; /* Espacio entre icono y texto */
+      color: var(--verde-man); /* Color verde manzana */
+    }
+
+    .map-container {
+      margin-top: 10px; /* Espacio superior */
+    }
+
+    .footer-map iframe {
+      filter: grayscale(30%) contrast(90%); /* Filtro para que el mapa sea más tenue */
+      transition: filter 0.3s; /* Cambio suave al pasar el mouse */
+    }
+
+    .footer-map iframe:hover {
+      filter: grayscale(0%) contrast(100%); /* Recupera colores originales al pasar el mouse */
+    }
+
+    .footer-bottom {
+      background: #1a252f; /* Fondo azul muy oscuro */
+      text-align: center; /* Texto centrado */
+      padding: 20px; /* Relleno interno */
+      color: var(--gris); /* Texto gris claro */
+      font-size: 14px; /* Tamaño pequeño */
+    }
+
+    .ul-footer-icons {
+      display: flex; /* Activa Flexbox */
+      justify-content: space-around; /* Distribuye iconos horizontalmente */
+      align-items: center; /* Centra verticalmente */
+      gap: 15px; /* Espacio entre iconos */
+      text-align: center; /* Texto centrado */
+      margin-top: 15px; /* Espacio superior */
+    }
+
+    .ul-footer-icons li {
+      margin: 0; /* Sin margen */
+    }
+
+    .ul-footer-icons a {
+      display: flex; /* Flexbox para centrar el icono dentro del botón */
+      justify-content: center; /* Centro horizontal */
+      align-items: center; /* Centro vertical */
+      width: 40px; /* Ancho del botón */
+      height: 40px; /* Altura del botón */
+      background-color: var(--verde-man); /* Fondo verde manzana */
+      border-radius: 10px; /* Bordes redondeados */
+      transition: 0.3s all ease-in-out; /* Cambio suave de todo */
+      padding-top: 2px; /* Ajuste visual del icono */
+    }
+
+    .ul-footer-icons i {
+      color: var(--blanco-f); /* Icono blanco */
+      font-size: 18px; /* Tamaño del icono */
+      margin: 0; /* Sin margen */
+      padding: 0; /* Sin relleno */
+      border: none; /* Sin borde */
+    }
+
+    .ul-footer-icons a:hover {
+      background-color: var(--orange); /* Cambia a naranja al pasar el mouse */
+      transform: scale(1.1); /* Crece un 10% al pasar el mouse */
+    }
+
+    .ul-footer-icons a:hover i {
+      color: var(--blanco-f); /* Mantiene icono blanco */
+    }
+
+
+    /* ============================================== */
+    /* MEDIA QUERIES - RESPONSIVE DESIGN     */
+    /* ============================================== */
+
+    /* 
+       TEORÍA: DISEÑO RESPONSIVO (MEDIA QUERIES)
+       Las Media Queries permiten aplicar estilos diferentes según el tamaño de la pantalla.
+       En este proyecto se usan breakpoints para ajustar el layout a Móviles, Tablets y Desktop.
+    */
+
+    /* ----------------------------------------------- */
+    /* A. PANTALLAS PEQUEÑAS (Mobile: 480px)   */
+    /* ----------------------------------------------- */
+
+    @media (max-width: 480px) {
+      .footer-column h3 {
+        font-size: 16px; /* Reduce tamaño de títulos en móviles muy pequeños */
+      }
+
+      .footer-bottom {
+        font-size: 12px; /* Reduce tamaño de copyright */
+        padding: 15px; /* Reduce relleno */
+      }
+
+      .btn-submit {
+        width: 100%; /* Botón ocupa todo el ancho */
+      }
+
+      .auto-card {
+        width: 100%; /* Tarjeta ocupa todo el ancho */
+        max-width: 400px; /* Límite máximo */
+        margin: 0 auto; /* Centrada */
+      }
+
+      .nav-list {
+        background-color: rgba(53, 79, 107, 0.5); /* Fondo semitransparente al menú */
+      }
+
+      .nav-list li {
+        width: 100%; /* Cada item ocupa una línea completa */
+      }
+    }
+
+    /* ----------------------------------------------- */
+    /* A. PANTALLAS PEQUEÑAS (Mobile: 320px - 767px)   */
+    /* ----------------------------------------------- */
+
+    @media (max-width: 767px) {
+
+      /* FOOTER */
+      .footer-content {
+        flex-direction: column; /* Apila las columnas una debajo de otra */
+        gap: 25px; /* Espacio entre columnas apiladas */
+      }
+
+      .footer-column {
+        min-width: 100%; /* Cada columna ocupa todo el ancho */
+      }
+
+      footer {
+        padding: 30px 20px 0; /* Ajusta relleno del footer */
+      }
+
+      /* HEADER */
+      .header-1 {
+        display: none; /* Ocultamos la barra superior en móviles para ahorrar espacio */
+      }
+
+      .main {
+        padding-top: 60px; /* Reduce espacio superior ya que el header es más bajo */
+      }
+
+      .main-header {
+        width: 100%; /* Ancho total */
+      }
+
+      .header-2 {
+        padding: 10px 20px; /* Relleno reducido para móviles */
+      }
+
+      /* Logo y Títulos */
+      .h-2-logo-container {
+        gap: 5px; /* Reduce espacio entre icono y texto */
+      }
+
+      .h-2-logo-container i {
+        font-size: 32px; /* Icono más pequeño */
+      }
+
+      .h-2-text-logo-container h1 {
+        font-size: 20px; /* Texto más pequeño */
+        line-height: 18px; /* Espacio entre líneas reducido */
+      }
+
+      .h-2-text-logo-container h2 {
+        font-size: 14px; /* Subtítulo más pequeño */
+      }
+
+      /* Navegación y Hamburguesa */
+      .h-2-nav-container {
+        display: none; /* Oculto por defecto en móvil */
+        position: absolute; /* Flota sobre el contenido */
+        top: 60px; /* Empieza justo debajo del header */
+        left: 0; /* Pegado a la izquierda */
+        width: 100%; /* Ocupa todo el ancho */
+        box-shadow: 0 4px 8px #0000001a; /* Sombra suave */
+        z-index: 25; /* Por encima de otros elementos */
+      }
+
+      .h-2-hamb-container {
+        display: block; /* Muestra el botón de hamburguesa */
+        font-size: 28px; /* Tamaño del icono */
+        color: var(--celeste-f); /* Color celeste oscuro */
+        cursor: pointer; /* Cursor de mano */
+      }
+
+      /* Selector complejo: Cuando el input #toggle-menu está marcado, muestra el nav */
+      .header-2 #toggle-menu:checked~.h-2-nav-container {
+        display: block; /* Muestra el menú al hacer clic en la hamburguesa */
+      }
+
+      .h-2-nav-container {
+        display: none; /* Redundancia para asegurar que inicie oculto */
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        box-shadow: 0 4px 8px #0000001a;
+        z-index: 25;
+      }
+
+      .h-2-nav-container .nav-list {
+        flex-direction: column; /* Alinea enlaces en columna */
+        padding: 15px 0; /* Relleno vertical */
+        gap: 10px; /* Espacio entre enlaces */
+      }
+
+      .h-2-nav-container .nav-list a {
+        color: var(--blanco-f); /* Texto blanco para contraste sobre fondo oscuro */
+        padding: 10px 20px; /* Relleno para facilitar el clic */
+        display: block; /* Ocupa toda la línea */
+        text-align: center; /* Centra el texto */
+      }
+
+      .h-2-hamb-container {
+        display: block;
+        font-size: 28px;
+        color: var(--celeste-f);
+      }
+
+      .h-2-hamb-container label {
+        cursor: pointer; /* Cursor de mano */
+      }
+
+      .h-2-hamb-container input {
+        display: none; /* Oculta el checkbox real */
+      }
+
+      /* CARRUSEL y OVERLAY */
+      .carrusel {
+        height: 450px; /* Reduce la altura del carrusel en móviles */
+      }
+
+      .overlay-content h2 {
+        font-size: 28px; /* Reduce tamaño del título */
+        margin-bottom: 15px; /* Reduce espacio inferior */
+      }
+
+      .overlay-content p {
+        font-size: 16px; /* Reduce tamaño del texto */
+        margin-bottom: 20px; /* Reduce espacio inferior */
+      }
+
+      .overlay-buttons {
+        flex-direction: column; /* Apila los botones uno sobre otro */
+        gap: 10px; /* Espacio entre botones */
+      }
+
+      .btn-overlay {
+        padding: 12px 25px; /* Relleno reducido */
+        font-size: 1rem; /* Tamaño de letra estándar */
+        width: 80%; /* Ocupa la mayoría del ancho */
+        margin: 0 auto; /* Centrado horizontal */
+      }
+
+      /* TIENDA (Cards) */
+      .auto-grid {
+        padding: 0 10px; /* Relleno lateral reducido */
+        gap: 25px; /* Espacio reducido entre tarjetas */
+      }
+
+      .auto-card {
+        width: 90%; /* Ocupa el 90% del ancho */
+        max-width: 400px; /* Límite máximo */
+        margin: 0 auto; /* Centrada horizontalmente */
+      }
+
+      .tienda-container h1 {
+        font-size: 32px; /* Reduce tamaño del título de la tienda */
+      }
+
+      /* ABOUT-FORM Responsive Fixes */
+      .about-form {
+        width: 90%; /* Ancho del contenedor */
+        flex-direction: column; /* Cambia la dirección de fila a columna (apila) */
+        margin: 40px auto; /* Centrado y espacio vertical */
+        padding: 0; /* Sin relleno */
+      }
+
+      .about-content,
+      .form-content {
+        width: 100%; /* Cada sección ocupa todo el ancho */
+        padding: 30px 25px; /* Relleno interno ajustado */
+      }
+
+      /* 
+         TEORÍA: ORDEN DE ELEMENTOS (order)
+         Propiedad de Flexbox que permite cambiar el orden visual de los elementos 
+         sin cambiar el HTML. Aquí ponemos la empresa arriba del formulario en móvil.
+      */
+      .about-content {
+        order: -1; /* Se mueve al principio de la fila/columna */
+        border-radius: 12px 12px 0 0; /* Redondea solo las esquinas superiores */
+        text-align: center; /* Centra el texto */
+      }
+
+      .about-content h3 {
+        text-align: center; /* Centra el título */
+        font-size: 28px; /* Reduce tamaño de letra */
+        border-bottom: 3px solid var(--orange); /* Mantiene línea naranja */
+        padding-bottom: 8px; /* Espacio inferior */
+        margin-bottom: 20px; /* Espacio inferior */
+      }
+
+      .form-content {
+        border-radius: 0 0 12px 12px; /* Redondea solo las esquinas inferiores */
+      }
+    }
+
+    .ul-footer-icons {
+      justify-content: flex-start; /* Alinea iconos al inicio en móviles */
+      gap: 10px; /* Espacio reducido */
+    }
+
+    /* ----------------------------------------------- */
+    /* B. PANTALLAS MEDIANAS (Tablet: 768px - 1024px) */
+    /* ----------------------------------------------- */
+    @media (min-width: 768px) and (max-width: 1024px) {
+
+      /* HEADER */
+      .header-1 {
+        padding: 10px 50px; /* Relleno reducido para tablets */
+      }
+
+      .header-2 {
+        padding: 10px 50px 0px 50px; /* Relleno reducido para tablets */
+      }
+
+      /* CARRUSEL */
+      .carrusel {
+        height: 550px; /* Altura intermedia para tablets */
+      }
+
+      .overlay-content h2 {
+        font-size: 38px; /* Tamaño de título intermedio */
+      }
+
+      .overlay-content p {
+        font-size: 20px; /* Tamaño de texto intermedio */
+      }
+
+      /* TIENDA (Cards) */
+      .auto-grid {
+        justify-content: space-around; /* Distribuye tarjetas equitativamente */
+        padding: 0 20px; /* Relleno lateral */
+      }
+
+      .auto-card {
+        width: 45%; /* Dos tarjetas por fila aproximadamente */
+        max-width: 350px; /* Límite máximo */
+      }
+
+      /* ABOUT-FORM Tablet Fixes */
+      .about-form {
+        width: 95%; /* Ocupa casi todo el ancho en tablet */
+        margin: 50px auto; /* Centrado y espacio vertical */
+      }
+
+      .about-content,
+      .form-content {
+        padding: 30px; /* Relleno interno ajustado */
+      }
+
+      .about-content h3 {
+        font-size: 28px; /* Tamaño de letra intermedio */
+      }
+    }
+
+    /* ----------------------------------------------- */
+    /* C. PANTALLAS GRANDES (Desktop: > 1024px)         */
+    /* ----------------------------------------------- */
+    /* No se necesitan cambios, los estilos base ya cubren esta vista. */
